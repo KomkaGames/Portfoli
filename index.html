@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Богдан Антонюк — Портфоліо</title>
+  <style>
+    /* Скидання стилів */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --bg: #ffffff;
+      --text: #222222;
+      --card-bg: #f8f9fa;
+      --border: #e0e0e0;
+      --accent: #4361ee;
+    }
+
+    .dark-theme {
+      --bg: #121212;
+      --text: #f0f0f0;
+      --card-bg: #1e1e1e;
+      --border: #333333;
+      --accent: #4cc9f0;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      transition: background-color 0.3s, color 0.3s;
+    }
+
+    header {
+      padding: 2rem 1rem;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+    }
+
+    h1 {
+      font-size: 2.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .subtitle {
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    .theme-toggle {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+    }
+
+    main {
+      max-width: 900px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+    }
+
+    section {
+      margin-bottom: 2.5rem;
+    }
+
+    h2 {
+      margin-bottom: 1rem;
+      color: var(--accent);
+    }
+
+    ul {
+      padding-left: 1.2rem;
+    }
+
+    li {
+      margin-bottom: 0.5rem;
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 1.2rem;
+    }
+
+    .project-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1rem;
+      transition: transform 0.2s;
+    }
+
+    .project-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .contact-info a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .contact-info a:hover {
+      text-decoration: underline;
+    }
+
+    footer {
+      text-align: center;
+      padding: 1.5rem;
+      color: var(--text);
+      opacity: 0.8;
+      border-top: 1px solid var(--border);
+      margin-top: 2rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="theme-toggle" id="themeToggle">🌓</div>
+
+  <header>
+    <h1>Богдан Антонюк</h1>
+    <p class="subtitle">Junior Full-Stack Developer</p>
+  </header>
+
+  <main>
+    <section>
+      <h2>Про мене</h2>
+      <p>
+        Мотивований розробник з Львова. Закінчив курси SoftServe University з C# та Web-розробки (HTML, CSS, JavaScript). 
+        Маю базові знання Python. Швидко вчуся, люблю розв’язувати задачі та створювати корисні проекти.
+      </p>
+    </section>
+
+    <section>
+      <h2>Навички</h2>
+      <ul>
+        <li><strong>C#</strong> — ООП, ASP.NET Core, Entity Framework</li>
+        <li><strong>Frontend</strong> — HTML5, CSS3, JavaScript (ES6+)</li>
+        <li><strong>Python</strong> — базові скрипти, автоматизація</li>
+        <li><strong>Інструменти</strong> — Git, Visual Studio, VS Code</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Проекти</h2>
+      <div class="projects-grid">
+        <div class="project-card">
+          <h3>To-Do List</h3>
+          <p>Full-stack додаток на C# (Web API) + JavaScript.</p>
+        </div>
+        <div class="project-card">
+          <h3>Погодний додаток</h3>
+          <p>Отримання погоди через OpenWeather API.</p>
+        </div>
+        <div class="project-card">
+          <h3>Менеджер книг</h3>
+          <p>Консольний додаток на C# з збереженням у файл.</p>
+        </div>
+        <div class="project-card">
+          <h3>Генератор паролів</h3>
+          <p>Веб-інструмент з валідацією надійності.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact-info">
+      <h2>Контакти</h2>
+      <p>📧 <a href="mailto:antoniuk.bogdan10@gmail.com">antoniuk.bogdan10@gmail.com</a></p>
+      <p>📞 +380 66 169 4060</p>
+      <p>📍 Львів, Україна</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2026 Богдан Антонюк. Усі права захищені.</p>
+  </footer>
+
+  <script>
+    const toggle = document.getElementById('themeToggle');
+    const body = document.body;
+
+    // Перевіряємо, чи користувач вже обрав тему
+    if (localStorage.getItem('theme') === 'dark') {
+      body.classList.add('dark-theme');
+    }
+
+    toggle.addEventListener('click', () => {
+      body.classList.toggle('dark-theme');
+      if (body.classList.contains('dark-theme')) {
+        localStorage.setItem('theme', 'dark');
+      } else {
+        localStorage.setItem('theme', 'light');
+      }
+    });
+  </script>
+</body>
+</html>
+
